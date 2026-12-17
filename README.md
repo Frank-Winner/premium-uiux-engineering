@@ -1,41 +1,62 @@
-# Premium UI/UX Engineering
+# Premium UI/UX Design & Frontend Engineering
 
-This is a reusable Agent Skill for the design and frontend work behind websites and applications. It is meant to help an AI make better decisions about structure, visual direction, components and interactions before it starts writing code.
+A product-agnostic Agent Skill for developers who want to move faster from a clear brief or design reference to a polished, functional interface.
 
-The aim is not to make every project look the same. A financial dashboard, a ministry website, an online store and a mobile product have different users and different needs. The skill is built around working that out first, then choosing a design approach that fits.
+The skill supports UX planning, visual design, Figma workflows, frontend implementation and backend-connected interfaces when the agent has the necessary tools and permission. It is not restricted to dashboards, storefronts, portfolios or any fixed product category.
 
-## What's in the repository
+## Most important rule: the user's stack is locked
 
-- **`SKILL.md`** — the main instructions and workflow.
-- **`references/`** — focused notes on discovery, UX, layout, colour, typography, imagery, component states, motion, implementation, accessibility and source material.
-- **`evals/`** — design briefs, a scoring rubric and regression cases for testing the skill.
-- **`manifest.json` and `VALIDATION.md`** — package details and the checks performed for this version.
+When the developer specifies a framework, language, runtime, styling system or version, the agent must use it. The skill never overrides that choice. The agent may select a primary stack only when the developer explicitly delegates that decision.
 
-The motion guide records the 20 techniques shown in the supplied video. It explains possible uses and implementation considerations; it does not claim to reproduce the original creator's source code. The colour guide discusses the 60–30–10 idea as a useful heuristic, not a rule that every interface must follow.
+The developer owns product and business decisions. The skill helps execute the supplied brief accurately. It should not invent requirements, expand scope, over-research stable material or produce long planning documents when the developer has already been specific.
 
-## Use the skill
+## Package contents
 
-Download or clone this repository, then place the `premium-uiux-engineering` folder in a skills directory supported by your AI tool.
+- `SKILL.md` — core authority rules, stack lock, strict execution controls, measurable quality gates and reference map.
+- `references/` — detailed product, UX, visual, layout, token, asset, component, motion, Figma, frontend, backend, accessibility, QA, design-system and audited open-source implementation patterns.
+- `assets/` — optional task-brief, handoff and QA templates.
+- `evals/` — open-ended evaluation scenarios, scoring rubric and regression tests.
+- `manifest.json`, `CHANGELOG.md`, `VALIDATION.md`, `SHA256SUMS.txt` — package metadata and validation record.
 
-Common project-level locations include:
+## Install
 
-- **GitHub Copilot in VS Code:** `.github/skills/premium-uiux-engineering/`
-- **OpenAI Codex:** `.agents/skills/premium-uiux-engineering/`
+Keep the complete `premium-uiux-engineering/` folder intact. The host-specific discovery folder changes; the skill's internal folder name does not.
 
-For personal installation, the supported directory differs by tool. Check the host application's current Agent Skills documentation before installing. Keep the whole folder together: `SKILL.md` refers to material in `references/`, and the evaluation files are useful when checking changes.
+| Host | Project-level location | Personal location |
+|---|---|---|
+| VS Code GitHub Copilot | `.github/skills/premium-uiux-engineering/` | `~/.copilot/skills/premium-uiux-engineering/` |
+| Claude Code | `.claude/skills/premium-uiux-engineering/` | `~/.claude/skills/premium-uiux-engineering/` |
+| OpenAI Codex | `.agents/skills/premium-uiux-engineering/` | `~/.agents/skills/premium-uiux-engineering/` |
 
-Once installed, ask the assistant to use `premium-uiux-engineering` when planning a new interface, improving an existing one, translating a design into code, or reviewing frontend quality. For an existing project, give it access to the codebase and ask it to inspect the current structure and conventions before making changes.
+The supported directories above are based on the hosts' published Agent Skills documentation checked on 15 December 2026: [VS Code Agent Skills locations](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference), [Claude Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), and [Codex local skills](https://learn.chatgpt.com/docs/build-skills). VS Code states that Agent Skills support varies by harness and that Codex integration is experimental in its current documentation. Re-check host documentation when installing because discovery rules can change.
 
-## Test it
+**Claude.ai:** upload the complete skill folder as a ZIP through the Skills/Plugins upload flow; do not upload only `SKILL.md`. Claude Code uses the filesystem location in the table.
 
-Start with `evals/design-scenarios.md`, then score the result using `evals/evaluation-rubric.md`. For a useful comparison, run the same brief with and without the skill, keeping the model, tools and project constraints as consistent as possible. Record the environment and date. Check the rendered interface and working interactions; a written plan or source-code review alone cannot establish that the frontend works well.
+After copying/installing, start a new agent session or refresh/restart the host if the skill is not discovered. Ask the agent to identify the loaded skill and relevant references before beginning a test. This confirms discovery, not that the host has Figma/browser/backend tools.
 
-## Notes
+## Use
 
-- Agent Skills support varies between host applications. A shared folder format does not guarantee that every AI tool can discover the skill or use its references and tools in the same way.
-- Accessibility checks and automated tests are useful, but they do not replace usability testing with people who represent the intended users.
-- Design-system documentation, package versions and APIs change. Recheck sources before relying on a library in a new project.
+Give the agent the actual task brief. The skill is intended to load relevant guidance automatically, not require a long boilerplate prompt every time. State the requested outcome, exact stack, existing constraints, visual references, required screens/flows and exclusions as clearly as the work requires.
+
+For example:
+
+> Implement the account settings page in the existing PHP + Bootstrap project. Preserve current routes, layout includes and authentication. Use the existing Lucide icons. Add profile editing and password-change validation only. Do not refactor other admin pages. Test desktop and mobile.
+
+The agent must preserve the explicit stack and scope. When the user delegates stack selection, it may research and recommend one. When a framework choice is genuinely required but not specified or delegated, it should ask one concise question.
+
+## Evaluation
+
+Use `evals/design-and-implementation-scenarios.md`, `evals/evaluation-rubric.md` and `evals/regression-tests.md`. Keep the same model, tool access, prompt and workspace when comparing results. Inspect actual code and rendered output; a good written proposal is not proof of a good implementation.
+
+## Limitations
+
+- A skill guides an agent; it does not make different models equally capable.
+- Figma operations require connected Figma tools, file access and write permissions.
+- Visual QA requires a browser/screenshot capability.
+- Real backend integration requires an accessible API/project and authorization.
+- Image generation and external asset retrieval depend on host tools and licences.
+- Automated QA is not a substitute for human usability testing or formal accessibility conformance assessment.
 
 ## Version
 
-**1.0.0** — initial release.
+**2.1.0 — 15 December 2026.** See `CHANGELOG.md` and `VALIDATION.md` for the changes and tested/not-tested boundaries.
