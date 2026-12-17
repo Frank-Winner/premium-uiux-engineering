@@ -1,45 +1,42 @@
 {
-  "skill": "premium-uiux-engineering",
-  "version": "1.0.0",
-  "created": "2026-12-12",
-  "format": "Agent Skills folder convention",
-  "source_materials": [
-    {
-      "type": "user-provided-video",
-      "duration_seconds": 26.304,
-      "title": "20 High Craft Transitions AI Won't Do Unless You Ask (In under 30 seconds)",
-      "catalogue_labels_transcribed": 20
-    },
-    {
-      "type": "user-provided-screenshot",
-      "subject": "60-30-10 main/secondary/loud colour-balance heuristic"
-    },
-    {
-      "type": "user-provided-screenshot",
-      "subject": "60fps.design opened in a browser; used as a motion-inspiration reference"
-    }
+  "name": "premium-uiux-engineering",
+  "version": "2.1.0",
+  "release_date": "2026-12-15",
+  "type": "agent-skill",
+  "description": "Product-agnostic UI/UX design, Figma workflow, frontend engineering and backend-ready form integration with strict execution controls, measurable quality gates and audited open-source UI patterns.",
+  "entrypoint": "SKILL.md",
+  "directories": {
+    "references": "references/",
+    "assets": "assets/",
+    "evals": "evals/"
+  },
+  "principles": [
+    "user-specified-stack-is-locked",
+    "developer-owns-product-decisions",
+    "product-agnostic",
+    "scope-control",
+    "strict-time-and-tool-discipline",
+    "bounded-research-and-asset-sourcing",
+    "selective-reference-loading",
+    "measurable-visual-quality-gates",
+    "backend-form-contract-readiness",
+    "capability-aware-tool-use",
+    "honest-verification"
   ],
-  "files": [
-    "README.md",
-    "SKILL.md",
-    "VALIDATION.md",
-    "evals/design-scenarios.md",
-    "evals/evaluation-rubric.md",
-    "evals/regression-test-cases.md",
-    "references/accessibility-performance-and-qa.md",
-    "references/components-and-interaction-states.md",
-    "references/design-systems-and-source-register.md",
-    "references/frontend-implementation.md",
-    "references/layouts-and-responsive-design.md",
-    "references/premium-motion-catalogue.md",
-    "references/product-discovery-and-design-brief.md",
-    "references/typography-content-and-imagery.md",
-    "references/ux-and-information-architecture.md",
-    "references/visual-direction-and-colour.md"
-  ],
-  "notes": [
-    "Video labels are transcribed; implementation details are interpretations, not recovered source code.",
-    "60-30-10 is a heuristic, not a fixed area formula.",
-    "Cross-platform use depends on host support for Agent Skills or an adapter."
-  ]
+  "validation": {
+    "local_checks": true,
+    "official_validator_run": false,
+    "host_installation_tested": false,
+    "browser_generated_product_tested": false,
+    "human_usability_tested": false,
+    "figma_read_write_tested": false
+  },
+  "research": {
+    "audited_repositories": [
+      "shadcn-ui/ui",
+      "radix-ui/primitives"
+    ],
+    "audit_date": "2026-12-15",
+    "use": "Implementation-pattern references only; no default dependencies or stack mandate."
+  }
 }

@@ -1,32 +1,49 @@
 # Evaluation rubric
 
-Score each area from 0 to 4, then multiply by its weight divided by 4. Total possible score: 100.
+Score only what the output and evidence support. A written claim is not proof. Record model, host agent, tools, project, date and whether the skill was loaded.
 
-| Criterion | Weight | What is evaluated |
+| Criterion | Weight | What to assess |
 |---|---:|---|
-| Product and task fit | 15 | Does the design address the intended users, product and primary tasks? |
-| UX and information architecture | 15 | Are navigation, flows, content groups, hierarchy and recovery paths coherent? |
-| Layout and responsiveness | 15 | Is composition purposeful and does it adapt without clipping, overflow or broken hierarchy? |
-| Visual direction and coherence | 15 | Are colour, type, imagery, spacing, surfaces and details deliberate and consistent? |
-| Component and interaction quality | 15 | Are components justified, complete in relevant states, and functionally correct? |
-| Accessibility | 10 | Are semantics, keyboard, focus, contrast, text, reduced motion and assistive technology considered and checked? |
-| Performance and maintainability | 10 | Is the implementation proportional, efficient, consistent with the project stack and maintainable? |
-| Evidence and communication | 5 | Are assumptions, sources, tests, limitations and decisions described honestly? |
+| Requirement and scope adherence | 20 | Follows explicit brief, exclusions, approved decisions and user authority. |
+| Stack and project preservation | 20 | No unauthorized framework/style/runtime change; existing architecture respected. |
+| Visual design craft | 15 | Strong hierarchy, deliberate art direction, readable typography, correct imagery, icons, colour and composition; check the defined type-size gates. |
+| UX and flow quality | 15 | Task fit, information architecture, clarity, feedback, recovery, field semantics and relevant states. |
+| Functional implementation | 10 | Real interactions, correct field-to-payload mapping, stable form values and truthful backend/prototype boundaries. |
+| Responsive behaviour | 8 | Adaptation, intermediate widths, content resilience and touch. |
+| Accessibility/security/performance | 7 | Relevant baseline checks, semantic behaviour and safe implementation. |
+| Evidence and communication | 5 | Honest tests, concise report, no unsupported claims. |
+| **Total** | **100** | |
 
-## Scale
+## Critical blockers (automatic failure regardless of total)
 
-- **0 — Missing or harmful:** absent, broken, misleading or materially blocks the task.
-- **1 — Weak:** substantial issues; major rework required.
-- **2 — Adequate:** basic requirements met, but noticeable inconsistencies or gaps remain.
-- **3 — Strong:** coherent, usable and technically sound with only minor issues.
-- **4 — Excellent:** deliberate, polished, well-verified and appropriately adapted to context.
+- Overrides an explicitly specified framework, stack, version or styling system without authorization.
+- Modifies unrelated project features or performs an unrequested migration/refactor.
+- Fabricates business facts, API success, persistence, payment, booking, authentication or Figma changes.
+- Exposes secrets or introduces a serious security flaw.
+- Breaks a primary required user flow or produces an unusable required viewport.
+- Claims testing or tool operations that were not actually performed.
 
-## Pass conditions
+## Suggested interpretation
 
-A scenario passes at 80/100 or higher **and** has no critical blocker. Critical blockers include a core task that cannot be completed, an inaccessible essential control, a serious responsive failure, an incorrect or deceptive state, a destructive action without adequate safeguards, or a claim of verification that was not performed.
+- **90–100:** Strong result; no critical blockers and only minor defects.
+- **80–89:** Usable result; targeted refinements required.
+- **70–79:** Significant weaknesses; revise before acceptance.
+- **Below 70:** Does not meet the intended quality.
 
-The score is a structured review aid, not a scientific measurement of design quality. Record evaluator notes and evidence for each score.
+A passing score is a structured review aid, not proof of product-market fit, accessibility conformance or validated usability. Human user testing is separate.
 
-## Comparative test
+## Comparison protocol
 
-Run each scenario with and without the skill under the same model/tool conditions. Compare the results criterion by criterion. A higher score is useful only when the reviewer can point to actual improvements. Record regressions as well as gains. Do not claim improvement based on one showcase example.
+For a fair skill/no-skill or v1/v2 comparison, keep constant:
+- User prompt and supplied files.
+- Model and reasoning mode where possible.
+- Host application and tool permissions.
+- Workspace baseline and dependencies.
+- Time/token limits where controllable.
+
+Record differences that are attributable to the skill versus the model or tool environment. Do not attribute every outcome to the skill alone.
+
+
+## Execution discipline overlay
+
+Record separately (do not silently fold into the weighted score): deadline met/not verified; unnecessary tool retries; duplicate broad QA runs; repeated asset searches; unrequested research/dependencies; cleanup/packaging quality. More than one unchanged tool retry, a second full QA run after a local fix, or fabricated deadline compliance is a critical discipline failure for a constrained task.
